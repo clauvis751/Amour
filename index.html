@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pour Toi ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: #ff4b6e;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .message {
+            margin-top: 25px;
+            font-size: 1.5em;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            animation: float linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(1.4);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Mon Amour ❤️</h1>
+    <button onclick="showLove()">Clique ici 💌</button>
+
+    <div class="message" id="message">
+        Saadi, mon trésor,  
+chaque jour à tes côtés est un cadeau précieux.  
+Ton sourire illumine mes journées,  
+ton rire réchauffe mon cœur, 
+et chaque instant avec toi est une étincelle de bonheur.  
+
+Quand je pense à toi, le monde devient plus lumineux,  
+chaque étoile me rappelle la beauté de ton âme.  
+Je t’aime plus que les étoiles dans le ciel,  
+plus que les mots ne peuvent l’exprimer, 
+et je te promets que chaque battement de mon cœur 
+ne bat que pour toi.  
+
+Tu es mon univers, mon rêve devenu réalité,  
+ma douceur, ma lumière, mon infini amour 💖  
+Pour toi, je traverserais les mers, gravirais les montagnes,
+juste pour voir ton sourire, sentir ta présence, et t’aimer encore plus.
+    </div>
+</div>
+
+<script>
+    function showLove() {
+        document.getElementById("message").style.display = "block";
+
+        // EXPLOSION DE CŒURS DURABLES ❤️❤️❤️
+        for (let i = 0; i < 300; i++) {
+            createHeart();
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+
+        const hearts = ["❤️", "💖", "💕", "💘"];
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+        // Position aléatoire partout
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+
+        // Taille aléatoire
+        heart.style.fontSize = (20 + Math.random() * 35) + "px";
+
+        // DURÉE INTÉGRÉE : 12 à 18 secondes
+        const duration = 12 + Math.random() * 6;
+        heart.style.animationDuration = duration + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, duration * 1000);
+    }
+</script>
+
+</body>
+</html>
